@@ -1,0 +1,14 @@
+[
+	{
+		"_id" : 1,
+		"product_id" : 2,
+		"accountant_id" : 1,
+		"comment" : "Кроссовки приняты, упаковка целая"
+	},
+	{
+		"_id" : 2,
+		"product_id" : 3,
+		"accountant_id" : 2,
+		"comment" : "Велосипед и гантели приняты"
+	}
+]

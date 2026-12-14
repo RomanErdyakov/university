@@ -1,0 +1,26 @@
+[
+	{
+		"_id" : 1,
+		"accountant_id" : 1,
+		"product_id" : 1,
+		"expected_qty" : 10,
+		"actual_qty" : 10,
+		"comment" : "Мячи — расхождений нет"
+	},
+	{
+		"_id" : 2,
+		"accountant_id" : 1,
+		"product_id" : 2,
+		"expected_qty" : 5,
+		"actual_qty" : 4,
+		"comment" : "Кроссовки — не хватает 1 пары"
+	},
+	{
+		"_id" : 3,
+		"accountant_id" : 2,
+		"product_id" : 5,
+		"expected_qty" : 2,
+		"actual_qty" : 2,
+		"comment" : "Велосипеды — всё на месте"
+	}
+]
