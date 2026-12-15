@@ -1,0 +1,13 @@
+docker exec -i mongo-practice-2 \
+mongosh -u root -p example --quiet --skipStartupWarnings \
+<<'EOF'
+
+db.products.find({ name: /^Кроссовки/ }, { name: 1, _id: 1 })
+
+db.products.find({ name: /беговые|часы|фонарь/i }, { name: 1, _id: 1 })
+
+db.products.find({ description: /\d/ }, { name: 1, _id: 1, description: 1 })
+
+db.products.find({ description: /Лёгкие.*кроссовки/ }, { name: 1, _id: 0, description: 1})
+
+EOF
