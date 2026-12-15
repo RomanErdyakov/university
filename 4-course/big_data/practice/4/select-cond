@@ -1,0 +1,15 @@
+docker exec -i mongo-practice-2 \
+mongosh -u root -p example --quiet --skipStartupWarnings\
+<<'EOF'
+
+db.products.find({ name: { $ne: "Смартфон" }}, { name: 1, _id: 0})
+
+db.products.find({ price: { $in: [1500, 4500, 9900] } })
+db.products.find({ tags: { $nin: ["поход"], $ne: null }}, { _id: 0, tags: 1})
+
+db.products.find({ price: { $not: { $lt: 20000 } } })
+
+db.products.find({ $or: [ { price: { $gt: 30000 } }, { "dimensions.weight": { $lt: 0.3 } } ] })
+db.products.find({ $and: [ { price: { $gt: 5000 } }, { "dimensions.weight": { $gt: 1 } } ] })
+
+EOF

@@ -1,0 +1,13 @@
+docker exec -i mongo-practice-2 \
+mongosh -u root -p example --quiet --skipStartupWarnings\
+<<'EOF'
+
+db.products.find({}, { price: 1 }).sort({ price: -1 })
+db.products.find({}, { price: 1 }).sort({ price: -1 }).limit(3)
+db.products.find({}, { price: 1 }).sort({ price: -1 }).limit(3).skip(3)
+
+db.products.find({}, { __id: 1 }).sort({ _id: 1 }).limit(3).skip(3)
+
+print("Всего:", db.products.countDocuments())
+print("После limit(5):", db.products.find().limit(5).toArray().length)
+EOF
