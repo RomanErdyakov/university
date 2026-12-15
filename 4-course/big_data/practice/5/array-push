@@ -1,0 +1,19 @@
+docker exec -i mongo-practice-2 \
+mongosh -u root -p example --quiet --skipStartupWarnings \
+<<'EOF'
+void db.products.updateOne({ _id: 6 }, { $set: { tags: ["спорт", "обувь", "бег"] }})
+db.products.findOne({ _id: 6 }, { tags: 1 })
+
+void db.products.updateOne({ _id: 6 }, { $push: { tags: "распродажа" } })
+void db.products.updateOne({ _id: 6 },  { $push: { tags: { $each: ["новинка", "хит"] } } })
+
+void db.products.updateOne({ _id: 6 }, { $addToSet: { tags: "распродажа" } })
+void db.products.updateOne({ _id: 6 }, { $addToSet: { tags: "акция" } })
+
+db.products.findOne({ _id: 6 }, { tags: 1 })
+void db.products.updateOne({ _id: 6 }, { $pull: { tags: "распродажа" } })
+db.products.findOne({ _id: 6 }, { tags: 1 })
+
+void db.products.updateOne({ _id: 6 }, { $set: { tags: ["спорт", "обувь", "бег"] }})
+
+EOF

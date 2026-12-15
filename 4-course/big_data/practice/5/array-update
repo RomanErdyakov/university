@@ -1,0 +1,22 @@
+docker exec -i mongo-practice-2 \
+mongosh -u root -p example --quiet --skipStartupWarnings \
+<<'EOF'
+void db.products.updateOne({ _id: 6 }, { $set: { tags: ["спорт", "обувь", "бег"] }})
+
+printjson(db.products.findOne({ _id: 6 }, { tags: 1 }))
+void db.products.updateOne({ _id: 6 }, { $set: { "tags.0": "бег" } })
+db.products.findOne({ _id: 6 }, { tags: 1 })
+
+db.products.updateMany({ _id: 6, tags: "бег" },  { $set: { "tags.$": "топ" } })
+
+db.products.findOne({ _id: 6 }, { tags: 1 })
+
+void db.products.updateOne({ _id: 6 }, { $set: { "sizes": [30, 12] } })
+db.products.findOne({ _id: 6 }, { sizes: 1 })
+void db.products.updateOne({ _id: 6 }, { $inc: { "sizes.0": 1 } })
+db.products.findOne({ _id: 6 }, { sizes: 1 })
+
+
+void db.products.updateOne({ _id: 6 }, { $set: { tags: ["спорт", "обувь", "бег"] }})
+
+EOF

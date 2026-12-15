@@ -1,0 +1,16 @@
+docker exec -i mongo-practice-2 \
+mongosh -u root -p example --quiet --skipStartupWarnings \
+<<'EOF'
+
+
+
+db.products.find({ tags: "поход" }, { name: 1, tags: 1, _id: 0 })
+
+db.products.find({ tags: { $all: ["поход", "туризм"] } }, { name: 1, tags: 1, _id: 0 })
+
+db.products.findOne({ _id: 6 }, { tags: 1, _id: 0})
+db.products.findOne({ _id: 6 }, { tags: { $slice: 2 }, _id: 0, __stub: 1 })
+db.products.findOne({ _id: 6 }, { tags: { $slice: -2 }, _id: 0, __stub: 1 })
+db.products.findOne({ _id: 6 }, { tags: { $slice: [1, 2] }, _id: 0, __stub: 1 })
+
+EOF
