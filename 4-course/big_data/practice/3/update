@@ -1,0 +1,26 @@
+docker exec -i mongo-practice-2 \
+mongosh -u root -p example --quiet --skipStartupWarnings\
+<<'EOF'
+db.products.replaceOne(
+  { name: "Кроссовки беговые" },
+  {
+    name: "Кроссовки беговые замена",
+    price: 8200,
+    created_at: new Date("2026-12-14T14:12:37.786Z"),
+    tags: ["спорт", "обувь", "бег", "профессиональные"],
+    dimensions: { weight: 0.75, length: 30, width: 12 },
+    description: "Профессиональные беговые кроссовки для марафонов"
+  }
+)
+
+
+db.products.updateOne(
+  { name: "Рюкзак городской" },
+  { $set: { price: 11900, discount: 5, in_stock: true } }
+)
+
+
+db.products.updateOne({ name: "Наушники беспроводные" }, { $inc: { price: 200 } })
+db.products.updateOne({ name: "Термокружка" }, { $unset: { created_at: "" } })
+
+EOF

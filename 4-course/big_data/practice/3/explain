@@ -1,0 +1,7 @@
+docker exec -i mongo-practice-2 \
+mongosh -u root -p example --quiet --skipStartupWarnings\
+<<'EOF'
+db.products.find().explain()
+db.products.find({ _id: { $gte: 5 }}).explain()
+db.products.find({ price: { $gte: 5000 }, "dimensions.weight": { $lte: 1 } }).explain()
+EOF
