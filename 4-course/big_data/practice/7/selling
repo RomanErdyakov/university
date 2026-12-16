@@ -1,0 +1,40 @@
+docker exec -i mongo-practice-2 \
+mongosh -u root -p example --quiet --skipStartupWarnings \
+<<'EOF'
+
+
+db.selling.insert({_id: 0, name: 'Nexus One', date: new Date(2013, 0, 20, 12, 00)})
+db.selling.insert({_id: 1, name: 'Nexus One', date: new Date(2013, 0, 20, 13, 00)})
+db.selling.insert({_id: 2, name: 'iPhone 4', date: new Date(2013, 0, 20, 13, 30)})
+db.selling.insert({_id: 3, name: 'Nexus One', date: new Date(2013, 0, 20, 14, 00)})
+db.selling.insert({_id: 4, name: 'iPhone 4', date: new Date(2013, 0, 21, 15, 30)})
+db.selling.insert({_id: 5, name: 'iPhone 4', date: new Date(2013, 0, 21, 15, 40)})
+db.selling.insert({_id: 6, name: 'Nexus One', date: new Date(2013, 0, 21, 16, 20)})
+db.selling.insert({_id: 7, name: 'iPhone 4', date: new Date(2013, 0, 21, 17, 00)})
+db.selling.insert({_id: 8, name: 'Nexus One', date: new Date(2013, 0, 21, 18, 00)})
+db.selling.insert({_id: 9, name: 'Nexus One', date: new Date(2013, 0, 22, 19, 00)})
+
+var map = function() {
+    var key = {
+        name: this.name,
+	year: this.date.getFullYear(),
+        month: this.date.getMonth(),
+	day: this.date.getDate()
+    };
+    emit(key, {count: 1});
+}
+
+var reduce = function(key, values) {
+    var sum = 0;
+    values.forEach(function(value) {
+        sum += value['count'];
+    });
+    return {count: sum};
+};
+
+
+db.selling.mapReduce(map, reduce, {out: {inline: 1}})
+
+db.selling.deleteMany({ _id: { $in: [0,1,2,3,4,5,6,7,8,9] } })
+
+EOF

@@ -1,0 +1,32 @@
+docker exec -i mongo-practice-2 \
+mongosh -u root -p example --quiet --skipStartupWarnings \
+<<'EOF'
+
+
+var map = function() {
+    if (!this.tags) return;
+    var price = this.price
+    this.tags.forEach(function(value) {
+        var key = {
+	    tag: value,
+        };
+        emit(key, {price: price})
+    });
+}
+
+var reduce = function(key, values) {
+    var sum = 0;
+    values.forEach(function(value) {
+        sum += value['price'];
+    });
+    
+    return {price: sum};
+};
+
+
+db.products.mapReduce(map, reduce, {out: "tag_sum"})
+
+db.tag_sum.find().sort({ "value.price": -1 })
+
+db.tag_sum.drop()
+EOF
