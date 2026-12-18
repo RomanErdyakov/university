@@ -2,7 +2,6 @@ docker exec -i mongo-practice-2 \
 mongosh -u root -p example --quiet --skipStartupWarnings \
 <<'EOF'
 
-
 var map = function() {
     if (!this.tags) return;
     var price = this.price

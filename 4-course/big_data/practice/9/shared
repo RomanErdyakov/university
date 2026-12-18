@@ -1,0 +1,27 @@
+docker exec -i mongo-mongos mongosh --port 27020 --quiet --skipStartupWarnings <<'EOF'
+use test;
+
+db.products.createIndex({ price: 1 });
+sh.shardCollection("test.products", { price: 1 });
+
+use admin;
+sh.addShardToZone("shard1rs", "cheap");
+sh.addShardToZone("shard2rs", "expensive");
+sh.updateZoneKeyRange("test.products", { price: MinKey }, { price: 10000 }, "cheap");
+sh.updateZoneKeyRange("test.products", { price: 10000 }, { price: MaxKey }, "expensive");
+sh.startBalancer();
+db.adminCommand({
+    split: "test.products",
+    middle: { price: 10000 }
+});
+
+// Переносим чанк с price >= 10000 на shard2rs
+db.adminCommand({
+    moveChunk: "test.products",
+    find: { price: 10000 },
+    to: "shard2rs"
+});
+
+use test;
+db.products.getShardDistribution();
+EOF

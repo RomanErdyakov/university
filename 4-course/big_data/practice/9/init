@@ -1,0 +1,19 @@
+docker exec -i mongo-config mongosh --port 27019 --quiet <<'EOF'
+rs.initiate({_id: "configrs", configsvr: true, members: [{ _id: 0, host: "mongo-config:27019" }]});
+EOF
+
+docker exec -i mongo-shard1 mongosh --port 27021 --quiet <<'EOF'
+rs.initiate({_id: "shard1rs", members: [{ _id: 0, host: "mongo-shard1:27021" }]});
+EOF
+
+docker exec -i mongo-shard2 mongosh --port 27022 --quiet <<'EOF'
+rs.initiate({_id: "shard2rs", members: [{ _id: 0, host: "mongo-shard2:27022" }]});
+EOF
+
+docker exec -i mongo-mongos mongosh --port 27020 --quiet <<'EOF'
+use admin;
+
+db.runCommand({ addshard: "shard1rs/mongo-shard1:27021" });
+db.runCommand({ addshard: "shard2rs/mongo-shard2:27022" });
+
+EOF

@@ -1,0 +1,24 @@
+docker exec -i mongo-mongos mongosh --port 27020 --quiet --skipStartupWarnings <<'EOF'
+use test;
+
+var map = function() {
+    if (!this.tags) return;
+    var price = this.price;
+    this.tags.forEach(function(tag) {
+        emit({ tag: tag }, { price: price, count: 1 });
+    });
+};
+
+var reduce = function(key, values) {
+    var sumPrice = 0;
+    var sumCount = 0;
+    values.forEach(function(v) {
+        sumPrice += v.price;
+        sumCount += v.count;
+    });
+    return { price: sumPrice, count: sumCount };
+};
+
+db.products.mapReduce(map, reduce, { out: { inline: 1 } });
+db.products.getShardDistribution();
+EOF

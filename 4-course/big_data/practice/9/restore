@@ -1,0 +1,7 @@
+docker cp ../8/backup mongo-mongos:/tmp/backup
+
+docker exec mongo-mongos mongorestore \
+    --host localhost --port 27020 \
+    --db test \
+    --drop \
+    /tmp/backup/test

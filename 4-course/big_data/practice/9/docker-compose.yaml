@@ -1,0 +1,43 @@
+services:
+  configsvr:
+    image: mongo:8.0
+    container_name: mongo-config
+    command: mongod --configsvr --replSet configrs --port 27019 --bind_ip_all
+    ports:
+      - "27019:27019"
+    volumes:
+      - config_data:/data/configdb
+
+  shard1:
+    image: mongo:8.0
+    container_name: mongo-shard1
+    command: mongod --shardsvr --replSet shard1rs --port 27021 --bind_ip_all
+    ports:
+      - "27021:27021"
+    volumes:
+      - shard1_data:/data/db
+
+  shard2:
+    image: mongo:8.0
+    container_name: mongo-shard2
+    command: mongod --shardsvr --replSet shard2rs --port 27022 --bind_ip_all
+    ports:
+      - "27022:27022"
+    volumes:
+      - shard2_data:/data/db
+
+  mongos:
+    image: mongo:8.0
+    container_name: mongo-mongos
+    command: mongos --configdb configrs/mongo-config:27019 --port 27020 --bind_ip_all
+    ports:
+      - "27020:27020"
+    depends_on:
+      - configsvr
+      - shard1
+      - shard2
+
+volumes:
+  config_data:
+  shard1_data:
+  shard2_data:
