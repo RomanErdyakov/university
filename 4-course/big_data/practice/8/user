@@ -1,0 +1,35 @@
+docker exec -i mongo-practice-2 mongosh -u root -p example --quiet --skipStartupWarnings \
+<<'EOF'
+
+db.createUser({user: "reader", pwd: "pass", roles:	 [{ role: "read",         db: "test" }]})
+db.createUser({user: "writer", pwd: "pass", roles:	 [{ role: "readWrite",    db: "test" }]})
+db.createUser({user: "dbadmin", pwd: "pass", roles:	 [{ role: "dbAdmin",      db: "test" }]})
+db.createUser({user: "useradmin", pwd: "pass", roles:	 [{ role: "userAdmin",    db: "test" }]})
+db.createUser({user: "clusteradmin", pwd: "pass", roles: [{ role: "clusterAdmin", db: "admin" }]});
+
+print("--- Список пользователей ---");
+print(db.getUsers().users.map(function(u) { return u.user; }).join(", "));
+try {
+    db.products.insertOne({_id:100, name: "test", price: 1});
+    print("Запись разрешена");
+} catch (e) {
+    print("Ошибка записи: " + e);
+}
+db.products.deleteOne({_id: 100 });
+EOF
+
+docker exec -i mongo-practice-2 mongosh -u reader -p pass \
+    --authenticationDatabase test --quiet --skipStartupWarnings \
+<<'EOF'
+try {
+    db.products.insertOne({name: "test", price: 1});
+    print("Запись разрешена");
+} catch (e) {
+    print("Ошибка записи: " + e);
+}
+EOF
+
+docker exec -i mongo-practice-2 mongosh -u root -p example --quiet --skipStartupWarnings \
+<<'EOF'
+db.dropAllUsers();
+EOF

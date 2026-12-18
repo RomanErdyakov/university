@@ -1,0 +1,6 @@
+docker exec -i mongo-practice-2 mongosh -u root -p example --quiet --skipStartupWarnings \
+<<'EOF'
+
+db.dropDatabase();
+
+EOF

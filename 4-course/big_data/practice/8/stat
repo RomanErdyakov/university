@@ -1,0 +1,15 @@
+docker exec -i mongo-practice-2 mongosh -u root -p example --quiet --skipStartupWarnings \
+<<'EOF'
+
+print("version " + db.version())
+print("name " + db.getName())
+print("collections: " + db.getCollectionNames())
+db.stats();
+var s = db.serverStatus();
+print({
+    host: s.host,
+    version: s.version,
+    uptime: s.uptime,
+    connections: s.connections
+});
+EOF

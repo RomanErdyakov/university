@@ -1,0 +1,7 @@
+docker cp ./backup mongo-practice-2:/data/db/backup
+
+docker exec mongo-practice-2 mongorestore -u root -p example \
+    --authenticationDatabase admin \
+    --db test \
+    --drop \
+    backup/test

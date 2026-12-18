@@ -1,0 +1,12 @@
+docker exec mongo-practice-2 mkdir -p /data/db/backup
+
+docker exec mongo-practice-2 mongodump \
+    -u root -p example \
+    --authenticationDatabase admin \
+    --db test \
+    --out /data/db/backup
+
+
+docker cp mongo-practice-2:/data/db/backup ./backup
+
+ls -la backup/test
